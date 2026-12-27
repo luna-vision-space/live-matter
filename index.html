@@ -3,36 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A pointer-reactive WebGL material experiment by Seol Luna · Luna Space Design Lab.">
-  <title>Live Matter · Luna Space Design Lab</title>
+  <meta name="description" content="Live Matter is a pointer-reactive WebGL surface from Luna Space Design Lab.">
+  <title>Live Matter · Luna Space</title>
   <link rel="stylesheet" href="./demo.css">
 </head>
 <body>
   <main class="lab">
     <header class="masthead">
-      <a href="https://luna-space-vision.vercel.app/en/">LUNA SPACE <span>/ DESIGN LAB</span></a>
-      <span class="index">EXPERIMENT / 001</span>
+      <a class="brand" href="https://luna-space-vision.vercel.app/en/">LUNA SPACE <span>/ DESIGN LAB</span></a>
+      <span class="index">EXPERIMENT 001</span>
     </header>
     <section class="hero" aria-labelledby="heading">
       <div class="intro">
-        <p class="eyebrow"><span class="signal"></span> INTERACTIVE MATTER</p>
-        <h1 id="heading">Form in<br>motion.</h1>
-        <p class="description">A realtime WebGL material that responds to your pointer. A small experiment from Luna Space Design Lab, built with GLSL and vanilla JavaScript.</p>
-        <p class="instructions">Move or touch inside the chamber to explore. No microphone access, accounts or tracking.</p>
-        <button id="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
-      </div>
-      <div class="chamber" id="chamber" tabindex="0" aria-label="Interactive material demonstration. Move your pointer or touch to explore.">
-        <div class="chamber-label"><span>FIG 01 / LIVE MATTER</span><span id="status" role="status">INITIALIZING</span></div>
-        <div class="scene" id="scene" aria-hidden="true">
-          <div class="fallback"><img src="./poster.png" alt=""></div>
-        </div>
-        <div class="code-panel" aria-label="Source code excerpt">
-          <div class="code-meta"><span>GLSL / 018</span><a href="./live-matter.mjs">View source ↗</a></div>
-          <code><span>p.xy-=</span><span class="accent">pull</span><span>*local*</span><span class="violet">0.75</span><span>;</span></code>
+        <p class="eyebrow">WEBGL / GLSL</p>
+        <h1 id="heading">Live<br>Matter<span>.</span></h1>
+        <p class="description">A chrome-like surface that follows your pointer. Its shape and reflections are computed in a single fragment shader.</p>
+        <p class="instructions">Move the pointer across the material or drag sideways on a touch screen to deform it.</p>
+        <div class="actions">
+          <button id="motion-toggle" type="button" disabled>Enable motion</button>
+          <a href="https://github.com/luna-vision-space/live-matter">GitHub ↗</a>
         </div>
       </div>
+      <figure class="preview" aria-label="Live Matter material preview">
+        <div class="chamber" id="chamber">
+          <div class="chamber-label"><span>01 / MATERIAL</span><span id="status" role="status">Still frame</span></div>
+          <div class="scene" id="scene" aria-hidden="true">
+            <div class="fallback"><img src="./poster.png" alt="" width="600" height="520"></div>
+          </div>
+        </div>
+        <figcaption class="code-panel">
+          <div class="code-content">
+            <span class="code-label">GLSL / POINTER DEFORMATION</span>
+            <code class="code-line">p.xy-=<span class="accent">pull</span>*local*<span class="violet">0.75</span>;</code>
+          </div>
+          <a class="source-link" href="https://github.com/luna-vision-space/live-matter/blob/main/live-matter.mjs">Source ↗</a>
+        </figcaption>
+      </figure>
     </section>
-    <footer><span>SEOL LUNA / LUNA SPACE</span><span>WEBGL · GLSL · ZERO RUNTIME DEPENDENCIES</span></footer>
+    <footer><span>SEOL LUNA / LUNA SPACE</span><span>MIT · <a href="https://github.com/luna-vision-space/live-matter/blob/main/LICENSE">LICENSE</a></span></footer>
   </main>
   <script type="module" src="./demo.mjs"></script>
 </body>

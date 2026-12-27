@@ -2,58 +2,63 @@ import { mountLiveMatter } from "./live-matter.mjs";
 
 const scene = document.querySelector("#scene");
 const chamber = document.querySelector("#chamber");
+const preview = document.querySelector(".preview");
 const toggle = document.querySelector("#motion-toggle");
 const status = document.querySelector("#status");
+const line = document.querySelector(".code-line");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-let instance;
-let paused = reduced.matches;
+let matter;
 
-function stop(reason = "STILL FRAME") {
-  instance?.dispose();
-  instance = undefined;
-  status.textContent = reason;
-  toggle.textContent = "Enable motion";
-  toggle.setAttribute("aria-pressed", "true");
+function setState(label, action) {
+  status.textContent = label;
+  toggle.textContent = action;
+}
+
+function stop(reason = "Still frame") {
+  matter?.dispose();
+  matter = undefined;
+  setState(reason, "Enable motion");
 }
 
 function start() {
-  if (instance) return;
+  if (matter) return;
   try {
-    instance = mountLiveMatter(scene, chamber, () => {
-      // The module disposes itself on context loss.
-      instance = undefined;
-      status.textContent = "WEBGL UNAVAILABLE";
-      toggle.textContent = "Retry motion";
-      toggle.setAttribute("aria-pressed", "true");
-      paused = true;
+    matter = mountLiveMatter(scene, chamber, () => {
+      matter = undefined;
+      setState("WebGL unavailable", "Retry motion");
     });
   } catch {
-    instance = undefined;
+    matter = undefined;
   }
-  if (!instance) {
-    stop("WEBGL UNAVAILABLE");
-    paused = true;
+  if (!matter) {
+    setState("WebGL unavailable", "Retry motion");
     return;
   }
-  status.textContent = "LIVE / WEBGL";
-  toggle.textContent = "Pause motion";
-  toggle.setAttribute("aria-pressed", "false");
+  setState("Live / WebGL", "Pause motion");
 }
 
 function applyPreference() {
-  paused = reduced.matches;
-  if (paused) stop("REDUCED MOTION");
+  if (reduced.matches) stop("Reduced motion");
   else start();
 }
+
+function revealCode() {
+  if (!reduced.matches) preview.dataset.reveal = "true";
+}
+line.addEventListener("animationend", () => {
+  delete preview.dataset.reveal;
+});
 reduced.addEventListener("change", applyPreference);
 toggle.addEventListener("click", () => {
-  paused = !paused;
-  paused ? stop() : start();
+  if (matter) stop();
+  else start();
 });
+chamber.addEventListener("pointerenter", revealCode);
 chamber.addEventListener("pointerdown", (event) => {
-  if (event.pointerType === "touch") chamber.dataset.touch = "true";
+  if (event.pointerType === "touch") revealCode();
 });
 window.addEventListener("pagehide", (event) => {
-  if (!event.persisted) instance?.dispose();
+  if (!event.persisted) matter?.dispose();
 });
+toggle.disabled = false;
 applyPreference();

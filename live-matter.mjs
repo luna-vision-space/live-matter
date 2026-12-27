@@ -1,5 +1,4 @@
-// Fragment shader recovered from the published Luna Space Entrance bundle.
-// Keep the field and lighting together so the reflections follow the deformation.
+// Live Matter — WebGL renderer for the Luna Space entrance.
 const fragmentSource = `precision highp float;
 uniform vec2 resolution;
 uniform float viewScale;
@@ -9,8 +8,7 @@ uniform vec2 pointer;
 uniform vec2 pull;
 uniform float contact;
 float field(vec3 p){
- // Gravity-biased motion: the lower lobe stretches down and broadens slowly.
- // The support plane contains it; pointer deformation still uses the v1 field.
+ // The lower lobe settles against the support plane.
  vec3 world=p;
  float settling=.11+.045*sin(time*.32);
  p.y+=settling;
@@ -40,7 +38,7 @@ void main(){
  float fresnel=pow(1.-max(dot(n,v),0.),3.);
  float spec=pow(max(dot(n,normalize(light+v)),0.),38.);
  float softSpec=pow(max(dot(n,normalize(vec3(-.45,.65,1.6)+v)),0.),6.);
- // Studio light reflected in the original live v1 surface: chrome, not a painted shell.
+ // Reflection bands supply the chrome-like lighting.
  vec3 reflection=reflect(-v,n);
  float strip=pow(.5+.5*sin(reflection.y*5.2+reflection.x*1.8),8.);
  float wide=smoothstep(-.20,.55,reflection.y);
@@ -133,7 +131,7 @@ export function mountLiveMatter(scene, chamber, onContextLost) {
   let startedAt;
   let sound = 0;
   let readSound = null;
-  // Retain the specimen scale while extending the render to the glass edges.
+  // Keep the material scale tied to chamber height.
   const referenceAspect = 306 / 360;
   const resize = () => {
     const { width, height } = canvas.getBoundingClientRect();

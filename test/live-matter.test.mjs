@@ -34,7 +34,7 @@ function fixture({ unavailable = false } = {}) {
   };
 }
 
-test("mounts without WebGL when unavailable",()=>{
+test("returns undefined when WebGL is unavailable",()=>{
   const f=fixture({unavailable:true});
   assert.equal(mountLiveMatter(f.scene,f.chamber,()=>{}),undefined);
   assert.equal(f.frames.size,0);
