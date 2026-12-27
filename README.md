@@ -86,3 +86,7 @@ The tests exercise mounting, pointer input, sound injection, visibility pause/re
 ## Credit
 
 Original material and interaction experiment: Luna Space Design Lab, authored for the Luna Space entrance experience. This standalone distribution contains only the Live Matter implementation, a newly authored demo, and a still exported from the shader. It does not include website source, branding assets, client files, or private project material.
+
+## License
+
+The standalone module, demo and included assets are released under the [MIT License](LICENSE). © 2026 Seol Luna — Luna Space Design Lab.
